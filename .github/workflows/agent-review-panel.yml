@@ -348,7 +348,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main # trusted source for package.json + lockfile (SDK pinned to 0.3.217)
           # `npm ci --ignore-scripts` below, so no dependency install hook runs
@@ -413,7 +413,7 @@ jobs:
       # never ran) — the fix job pages honestly and skips the fixer.
       infra: ${{ steps.panel.outputs.infra }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Check out the immutable SHA CI ran on — NOT the mutable branch name.
           # The check runs below are stamped against head_sha; if the branch
@@ -566,7 +566,7 @@ jobs:
       - name: Fetch trusted panel code from main
         if: steps.pr.outputs.number != ''
         run: rm -rf .trusted
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.pr.outputs.number != ''
         with:
           ref: main
@@ -1634,7 +1634,7 @@ jobs:
       pull-requests: write
       issues: write
     steps:
-      - uses: actions/checkout@v4 # default branch — only need the gate script
+      - uses: actions/checkout@v7 # default branch — only need the gate script
       - uses: actions/setup-node@v4
         with:
           node-version: 22.x
@@ -1896,7 +1896,7 @@ jobs:
       # review-round-guard.mjs. Runs unconditionally (not gated on `paged`
       # like before) since the guard step itself now needs it too.
       - name: Check out trusted main (for the review-round guard)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
           persist-credentials: false # only reads scripts here; the fix push later uses its own App token
@@ -2124,7 +2124,7 @@ jobs:
           private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
           permission-contents: write # commit and push, and nothing else
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.guard.outputs.proceed == 'true' && steps.cred.outputs.available != 'false'
         with:
           ref: ${{ github.event.workflow_run.head_branch }}
@@ -2562,7 +2562,7 @@ jobs:
       checks: read # loop-status reads per-commit check runs
       actions: read # the no-commit page reads the CI run's current attempt
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: always()
         with:
           ref: main
@@ -3204,7 +3204,7 @@ jobs:
       # carries the cost/effort context too. Trusted main checkout for the script.
       - name: Check out gate script (paged summary)
         if: steps.page.outputs.pr != ''
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
       - uses: actions/setup-node@v4

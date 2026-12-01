@@ -44,7 +44,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           # No workflow step here talks to the API, so leaving the token in
           # .git/config would be a credential nothing needs.

@@ -178,7 +178,7 @@ jobs:
           private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
           permission-contents: write # commit and push, and nothing else
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.app.outputs.configured == 'true'
         with:
           ref: ${{ github.event.workflow_run.head_branch }}
@@ -200,7 +200,7 @@ jobs:
       # here with no such guard, so a staging step allowed to silently succeed at
       # doing nothing would surface several steps later as a module-not-found
       # instead of failing here, where the cause is.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           path: .trusted-agent
@@ -668,7 +668,7 @@ jobs:
       issues: write # loop-status comment (GITHUB_TOKEN)
       checks: read # loop-status reads per-commit check runs
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: always()
         with:
           ref: main

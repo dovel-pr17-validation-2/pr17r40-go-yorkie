@@ -57,7 +57,7 @@ jobs:
     outputs:
       command: ${{ steps.route.outputs.command }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: scripts/agent/command.mjs
           sparse-checkout-cone-mode: false
@@ -263,7 +263,7 @@ jobs:
       # workspace checkout further down replaces it anyway.
       - name: Check out the protection check (trusted, from the default branch)
         if: steps.app.outputs.configured == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           sparse-checkout: scripts/agent
           sparse-checkout-cone-mode: false
@@ -398,7 +398,7 @@ jobs:
       # this workspace starts TRUSTED. It does not stay that way: the agent
       # below writes to it, including to `scripts/agent/**` if it wants to —
       # which is why nothing after the agent in this job holds a wide token.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.app.outputs.configured == 'true'
         with:
           fetch-depth: 0 # full history for rebase and a full-diff self-review
@@ -707,7 +707,7 @@ jobs:
       issues: write # the no-PR report (GITHUB_TOKEN)
       pull-requests: read # pulls.list, to find the PR this run opened
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: always() && needs.implement.outputs.staged == 'success'
         with:
           ref: main

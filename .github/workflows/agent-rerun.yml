@@ -36,7 +36,7 @@ jobs:
     outputs:
       command: ${{ steps.route.outputs.command }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: scripts/agent/command.mjs
           sparse-checkout-cone-mode: false
@@ -412,7 +412,7 @@ jobs:
       # be false. This job checks nothing out, so sparse-fetch the TRUSTED
       # main copy of scripts/agent (never a branch's); absent until the script
       # merges to main, so the update step skips quietly.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.rerun.outputs.engaged == 'true'
         continue-on-error: true
         with:
