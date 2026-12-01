@@ -55,7 +55,7 @@ jobs:
       # through the BRANCH's copy of the parser. A PR editing command.mjs could
       # then reroute mentions on itself, and a conflicted PR has no merge ref at
       # all, which fails the checkout and kills inline mentions outright.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           sparse-checkout: scripts/agent/command.mjs
@@ -170,7 +170,7 @@ jobs:
           private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
           permission-contents: write # commit and push, and nothing else
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.pr.outputs.is_agent == 'true'
         with:
           ref: ${{ steps.pr.outputs.ref }}
@@ -226,7 +226,7 @@ jobs:
       # workspace: check out, then move it clear before the agent runs.
       - name: Check out trusted main (for the credential picker)
         if: steps.pr.outputs.is_agent == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
           path: .trusted-cred
@@ -372,7 +372,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: always()
         with:
           ref: main

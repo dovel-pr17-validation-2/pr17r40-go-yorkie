@@ -48,7 +48,7 @@ jobs:
     outputs:
       command: ${{ steps.route.outputs.command }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: scripts/agent/command.mjs
           sparse-checkout-cone-mode: false
@@ -181,7 +181,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main # trusted source for package.json + lockfile
           persist-credentials: false
@@ -283,7 +283,7 @@ jobs:
       # move (reviewing an unattested commit and mismatching the throttle marker).
       # Fork PR head SHAs are fetchable from the base repo. persist-credentials:false
       # — the reviewer's cwd is untrusted branch code; keep no token in .git/config.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.authorize.outputs.head_sha }}
           fetch-depth: 0
@@ -360,7 +360,7 @@ jobs:
         run: rm -rf .agent-review .trusted
 
       # Trusted orchestrator + lenses from main (NOT the branch's copy).
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           path: .trusted

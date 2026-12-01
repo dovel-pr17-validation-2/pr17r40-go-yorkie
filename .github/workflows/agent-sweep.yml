@@ -58,7 +58,7 @@ jobs:
     steps:
       # `ref: main` is implicit for a scheduled run, and stated anyway: this job
       # holds write tokens and must never run a PR branch's copy of the script.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           sparse-checkout: scripts/agent

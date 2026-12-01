@@ -51,7 +51,7 @@ jobs:
     outputs:
       command: ${{ steps.route.outputs.command }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: scripts/agent/command.mjs
           sparse-checkout-cone-mode: false
@@ -152,7 +152,7 @@ jobs:
       # tree later, which is why every decision must be made — and captured into
       # step outputs — before that happens.
       - name: Check out trusted main
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
           persist-credentials: false
@@ -491,7 +491,7 @@ jobs:
 
       # From here the workspace is the UNTRUSTED PR branch. Everything that
       # decides anything already ran above.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.eligible.outputs.eligible == 'true' && steps.ci-clear.outputs.clear == 'true'
         with:
           ref: ${{ steps.pr.outputs.branch }}
@@ -842,7 +842,7 @@ jobs:
       issues: write
       checks: read # loop-status reads the head's lens checks
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: always()
         with:
           ref: main

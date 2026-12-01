@@ -47,7 +47,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # THE DOCUMENTATION FILTER, moved off the workflow trigger (see the `on:`
       # block for why) and into its own step.
@@ -198,7 +198,7 @@ jobs:
           github_token: ${{ github.token }}
 
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Get tools dependencies
         run: make tools
@@ -428,12 +428,12 @@ jobs:
         run: npm install -g @anthropic-ai/claude-code@2.1.273
 
       - name: Checkout current repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: repo
 
       - name: Checkout benchmark branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: yorkie-ci-benchmark
           path: benchmark-repo
@@ -641,7 +641,7 @@ jobs:
           go-version: ${{ env.GO_VERSION }}
 
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Check Docker Compose Version
         run: docker compose --version
@@ -694,7 +694,7 @@ jobs:
           node-version: '20'
 
       - name: Checkout current repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: repo
       - name: Stack
@@ -707,7 +707,7 @@ jobs:
           }
 
       - name: Checkout load branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: yorkie-ci-load
           path: load-repo
